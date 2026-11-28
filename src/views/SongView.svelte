@@ -2,6 +2,7 @@
   import type { Position } from '../types/song';
   import { getSong } from '../data/songs';
   import { getChord } from '../data/chords';
+  import { levelLabel } from '../data/songs/levels';
   import { href, type LoopRange } from '../lib/router.svelte';
   import { progress } from '../storage/progress.svelte';
   import {
@@ -148,7 +149,7 @@
     <div class="meta">
       <span class="chip">{song.timeSignature[0]}/{song.timeSignature[1]}</span>
       <span class="chip">{song.tempo} BPM</span>
-      <span class="chip">{song.level}</span>
+      <span class="chip">{levelLabel(song.level)}</span>
       <span class="chip">{song.measures.length} measures</span>
     </div>
     <p class="desc"><RichText text={song.description} /></p>

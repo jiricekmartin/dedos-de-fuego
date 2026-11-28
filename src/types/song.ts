@@ -45,11 +45,14 @@ export interface Measure {
   lesson?: string;
 }
 
+export type Level = 1 | 2 | 3 | 4;
+
 export interface Song {
   id: string;
   title: string;
   composer: string;
-  level: 'beginner' | 'intermediate' | 'advanced';
+  /** Difficulty 1 (first steps) … 4 (advanced). See LEVELS in src/data/songs/levels.ts. */
+  level: Level;
   /** 'piece' = a song to learn, 'warmup' = a short technical exercise. Defaults to 'piece'. */
   kind?: 'piece' | 'warmup';
   /** [beats per measure, beat unit], e.g. [3, 4] for 3/4. */
@@ -73,7 +76,7 @@ export interface ChordShape {
   name: string;
   /** Human-readable name, e.g. "A minor". */
   fullName: string;
-  quality: 'major' | 'minor' | 'dominant 7th';
+  quality: 'major' | 'minor' | 'dominant 7th' | 'major 7th' | 'sus2';
   /** Note names in the chord; the first one is the root. */
   notes: string[];
   /** Fretted / open strings. Strings missing here are not played (muted). */

@@ -1,6 +1,7 @@
 /** Display preferences, remembered in localStorage between visits. */
 
 import type { SoundMode } from '../audio/player.svelte';
+import type { Level } from '../types/song';
 
 const STORAGE_KEY = 'dedos-de-fuego/settings/v1';
 
@@ -12,6 +13,8 @@ interface SettingsData {
   boardCollapsed: boolean;
   /** What the player sounds: everything, only the metronome, or nothing. */
   soundMode: SoundMode;
+  /** Highest song level the daily plan picks pieces from. */
+  practiceLevel: Level;
 }
 
 const defaults: SettingsData = {
@@ -20,6 +23,7 @@ const defaults: SettingsData = {
   showNextChord: true,
   boardCollapsed: false,
   soundMode: 'all',
+  practiceLevel: 1,
 };
 
 function load(): SettingsData {
@@ -72,6 +76,13 @@ class Settings {
   }
   set soundMode(v: SoundMode) {
     this.set('soundMode', v);
+  }
+
+  get practiceLevel() {
+    return this.data.practiceLevel;
+  }
+  set practiceLevel(v: Level) {
+    this.set('practiceLevel', v);
   }
 
   private set<K extends keyof SettingsData>(key: K, value: SettingsData[K]): void {

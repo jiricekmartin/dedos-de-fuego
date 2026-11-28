@@ -50,8 +50,22 @@ Songs are plain TypeScript data in [`src/data/songs/`](src/data/songs/):
 - `duration`: `w` `h` `q` `e` `s`, add `.` for dotted (`h.`)
 - Several notes in one event are plucked together.
 
-Create a file, add it to the `songs` list in `src/data/songs/index.ts`. In dev mode the console warns
-about measures with the wrong number of beats, unknown chords or missing left-hand fingers.
+The shorthands in [`helpers.ts`](src/data/songs/helpers.ts) make this compact:
+`q(n(5, 0, 'p'))` is a quarter note on the open A string played by the thumb, and
+`w(n(5, 0, 'p'), n(1, 0, 'a'))` plucks two strings together for a whole measure.
+
+Every song has a `level` from 1 to 4 (see [`levels.ts`](src/data/songs/levels.ts)):
+
+| Level | Name | Typical content |
+|---|---|---|
+| 1 | First steps | one or two two-finger chords, one note per beat |
+| 2 | Easy | two or three common chords, steady eighth-note arpeggio |
+| 3 | Intermediate | more chord changes, alternating bass, pinches |
+| 4 | Advanced | melody over bass, little finger, notes outside chord shapes |
+
+Write the song in the file for its level (`level1.ts` … `level4.ts`) and add it to the `songs`
+list in `src/data/songs/index.ts`. In dev mode the console warns about measures with the wrong
+number of beats, unknown chords, missing left-hand fingers or crossing fingers in a chord shape.
 
 Glossary terms live in [`src/data/glossary.ts`](src/data/glossary.ts); link to them from any
 teaching text with `[[key]]` or `[[key|label]]`.

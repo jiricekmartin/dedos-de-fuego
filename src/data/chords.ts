@@ -5,6 +5,90 @@ import type { ChordShape } from '../types/song';
  * Add new shapes here; songs refer to them by key (e.g. chord: 'Am').
  */
 export const chords: Record<string, ChordShape> = {
+  Em: {
+    name: 'Em',
+    fullName: 'E minor',
+    quality: 'minor',
+    notes: ['E', 'G', 'B'],
+    positions: {
+      6: { fret: 0, finger: 0 },
+      5: { fret: 2, finger: 1 },
+      4: { fret: 2, finger: 2 },
+      3: { fret: 0, finger: 0 },
+      2: { fret: 0, finger: 0 },
+      1: { fret: 0, finger: 0 },
+    },
+    description:
+      'The easiest [[chord]]: two fingers side by side on fret 2 (strings A and D), everything ' +
+      'else open. A [[minor-chord|minor chord]] built from E, G and B; the [[root]] E is the ' +
+      'lowest open string.',
+  },
+  Asus2: {
+    name: 'Asus2',
+    fullName: 'A suspended 2nd',
+    quality: 'sus2',
+    notes: ['A', 'B', 'E'],
+    positions: {
+      5: { fret: 0, finger: 0 },
+      4: { fret: 2, finger: 1 },
+      3: { fret: 2, finger: 2 },
+      2: { fret: 0, finger: 0 },
+      1: { fret: 0, finger: 0 },
+    },
+    description:
+      'The Em shape moved one string towards the thin strings. A [[sus-chord|suspended chord]]: ' +
+      'neither major nor minor, it sounds open and floating. The [[root]] A is the open 5th string.',
+  },
+  Cmaj7: {
+    name: 'Cmaj7',
+    fullName: 'C major seventh',
+    quality: 'major 7th',
+    notes: ['C', 'E', 'G', 'B'],
+    positions: {
+      5: { fret: 3, finger: 3 },
+      4: { fret: 2, finger: 2 },
+      3: { fret: 0, finger: 0 },
+      2: { fret: 0, finger: 0 },
+      1: { fret: 0, finger: 0 },
+    },
+    description:
+      'A soft, dreamy [[major-seventh-chord|major seventh chord]] (C, E, G, B). Only two fingers: ' +
+      'middle on D2 and ring on A3, where the thumb finds the [[root]] C.',
+  },
+  G7: {
+    name: 'G7',
+    fullName: 'G dominant seventh',
+    quality: 'dominant 7th',
+    notes: ['G', 'B', 'D', 'F'],
+    positions: {
+      6: { fret: 3, finger: 3 },
+      5: { fret: 2, finger: 2 },
+      4: { fret: 0, finger: 0 },
+      3: { fret: 0, finger: 0 },
+      2: { fret: 0, finger: 0 },
+      1: { fret: 1, finger: 1 },
+    },
+    description:
+      'G with an added F — a [[seventh-chord|dominant seventh chord]] that pulls strongly back to ' +
+      'C. Ring finger on the low string (fret 3), middle on A2, index reaching to the thinnest ' +
+      'string at fret 1.',
+  },
+  Fmaj7: {
+    name: 'Fmaj7',
+    fullName: 'F major seventh',
+    quality: 'major 7th',
+    notes: ['F', 'A', 'C', 'E'],
+    positions: {
+      4: { fret: 3, finger: 3 },
+      3: { fret: 2, finger: 2 },
+      2: { fret: 1, finger: 1 },
+      1: { fret: 0, finger: 0 },
+    },
+    description:
+      'An easy stand-in for the F chord, which needs a barre. A [[major-seventh-chord|major ' +
+      'seventh chord]] (F, A, C, E) on the top four strings — fingers 1-2-3 on frets 1-2-3 in a ' +
+      'diagonal line.',
+  },
   Am: {
     name: 'Am',
     fullName: 'A minor',

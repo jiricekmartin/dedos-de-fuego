@@ -3,12 +3,24 @@ import { measureBeats } from '../../lib/music';
 import { chords } from '../chords';
 import { morningArpeggio } from './morning-arpeggio';
 import { warmups } from './warmups';
+import { littleWaltz, twoFingerSong } from './level1';
+import { quietRiver, shapeShifter } from './level2';
+import { sundayWalk } from './level3';
+import { eveningWaltz } from './level4';
 
 /**
- * All practice pieces. To add a new one, create a file next to this one
- * and append it to the list.
+ * All practice pieces, easiest first. To add a new one, write it in the file for its
+ * level (or a new file) and add it to this list.
  */
-export const songs: Song[] = [morningArpeggio];
+export const songs: Song[] = [
+  twoFingerSong,
+  littleWaltz,
+  shapeShifter,
+  quietRiver,
+  morningArpeggio,
+  sundayWalk,
+  eveningWaltz,
+];
 
 export { warmups };
 

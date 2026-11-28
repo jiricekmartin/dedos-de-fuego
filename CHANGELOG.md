@@ -3,6 +3,21 @@
 All notable changes to Dedos de Fuego. Versions follow [Semantic Versioning](https://semver.org/)
 — see "Versioning" in [README.md](README.md).
 
+## [0.4.0] — 2026-11-28
+### Added
+- Six new original pieces in four difficulty levels:
+  - Level 1 · First steps: *Two-Finger Song* (Em, Asus2), *Little Waltz in E minor* (Em, Cmaj7)
+  - Level 2 · Easy: *Shape Shifter* (Am, E), *Quiet River* (Am, C, Em)
+  - Level 3 · Intermediate: *Sunday Walk* (alternating bass: C, Am, Dm, G7)
+  - Level 4 · Advanced: *Evening Waltz* (melody over bass, little finger)
+- New chords: Em, Asus2, Cmaj7, G7, Fmaj7.
+- New glossary terms: quarter note, whole note, major seventh chord, suspended chord, melody,
+  pinch, alternating bass, guide finger.
+- Daily plan: choose your level; the daily piece rotates through pieces at that level.
+### Changed
+- Song list grouped by level, with the chords of each piece.
+- *Morning Arpeggio* is now Level 3 (it uses six chords).
+
 ## [0.3.0] — 2026-11-28
 ### Added
 - Version, build commit and build date shown in the page footer.
@@ -34,7 +49,8 @@ All notable changes to Dedos de Fuego. Versions follow [Semantic Versioning](htt
   daily practice plan with streak counter, original study "Morning Arpeggio" and three warm-ups.
 - Deployment to GitHub Pages.
 
-[0.3.0]: https://github.com/jiricekmartin/dedos-de-fuego/compare/53b70c5...main
+[0.4.0]: https://github.com/jiricekmartin/dedos-de-fuego/compare/0238ad4...main
+[0.3.0]: https://github.com/jiricekmartin/dedos-de-fuego/pull/4
 [0.2.1]: https://github.com/jiricekmartin/dedos-de-fuego/pull/3
 [0.2.0]: https://github.com/jiricekmartin/dedos-de-fuego/pull/2
 [0.1.0]: https://github.com/jiricekmartin/dedos-de-fuego/pull/1

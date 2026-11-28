@@ -5,6 +5,9 @@
   import { href } from '../lib/router.svelte';
   import { progress, dateKey, addDays, dayNumber, TASKS, type TaskId } from '../storage/progress.svelte';
   import RichText from '../components/RichText.svelte';
+  import type { Level } from '../types/song';
+  import { LEVELS } from '../data/songs/levels';
+  import { settings } from '../storage/settings.svelte';
 
   // Re-evaluate "today" when the app comes back to the foreground (e.g. the next morning).
   let today = $state(dateKey());
@@ -18,7 +21,13 @@
 
   // ---- Today's content rotates by date ----
   const warmup = $derived(warmups[dayNo % warmups.length]);
-  const piece = $derived(songs[dayNo % songs.length]);
+  /** Pieces at the level you chose; the daily plan rotates through them. */
+  const levelSongs = $derived.by(() => {
+    const atLevel = songs.filter((s) => s.level === settings.practiceLevel);
+    return atLevel.length ? atLevel : songs;
+  });
+  const piece = $derived(levelSongs[dayNo % levelSongs.length]);
+  const levelOptions = ([1, 2, 3, 4] as Level[]).filter((l) => songs.some((s) => s.level === l));
 
   /** Two-measure chunks to loop, then one day of playing the whole piece. */
   const focus = $derived.by(() => {
@@ -141,6 +150,17 @@
           <p><RichText text={warmup.description} /></p>
           <a class="btn" href={href({ name: 'song', id: warmup.id })}>Open exercise →</a>
         {:else if task.id === 'song'}
+          <label class="level-pick">
+            <span class="muted small">Your level</span>
+            <select
+              value={settings.practiceLevel}
+              onchange={(ev) => (settings.practiceLevel = Number(ev.currentTarget.value) as Level)}
+            >
+              {#each levelOptions as l (l)}
+                <option value={l}>Level {l} · {LEVELS[l].name}</option>
+              {/each}
+            </select>
+          </label>
           <h3>{piece.title}</h3>
           {#if focus}
             <p>
@@ -343,6 +363,24 @@
 
   p {
     margin: 0 0 0.75rem;
+  }
+
+  .level-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .level-pick select {
+    min-height: 36px;
+    padding: 0 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
   }
 
   .review {
