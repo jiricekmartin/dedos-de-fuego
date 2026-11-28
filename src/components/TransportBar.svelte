@@ -5,6 +5,7 @@
    * so playback can be stopped no matter where the page is scrolled.
    */
   import type { Player } from '../audio/player.svelte';
+  import MuteButton from './MuteButton.svelte';
 
   let {
     player,
@@ -17,7 +18,7 @@
   }
 </script>
 
-<div class="transport" class:playing={player.playing} role="toolbar" aria-label="Playback">
+<div class="transport" class:playing={player.playing} role="toolbar" aria-label="Playback" data-overlay>
   <button
     class="btn primary play"
     onclick={() => player.toggle(startMeasure)}
@@ -31,12 +32,13 @@
       Play
     {/if}
   </button>
+  <MuteButton {player} variant="cycle" />
 
   <span class="where">
     {#if player.countIn !== null}
       Count-in {player.countIn}
     {:else}
-      Measure {currentMeasure + 1}{player.loopEnabled ? ' · loop' : ''}
+<span class="long">Measure</span><span class="short">M.</span> {currentMeasure + 1}{player.loopEnabled ? ' ⟲' : ''}
     {/if}
   </span>
 
@@ -59,6 +61,8 @@
     gap: 0.75rem;
     padding: 0.6rem 1rem;
     padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
     background: color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter: blur(8px);
     border-top: 1px solid var(--border);
@@ -70,8 +74,8 @@
     display: flex;
   }
 
-  /* Phones and tablets: always visible. */
-  @media (max-width: 860px) {
+  /* Phones, tablets and other touch screens: always visible. */
+  @media (max-width: 1100px), (pointer: coarse) {
     .transport {
       display: flex;
     }
@@ -79,6 +83,20 @@
 
   .play {
     min-width: 6rem;
+  }
+
+  /* Phone turned sideways: slimmer bar. */
+  @media (max-height: 500px) {
+    .transport {
+      padding-top: 0.35rem;
+      padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+
+    .btn {
+      min-height: 38px;
+    }
   }
 
   .where {
@@ -89,6 +107,20 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .short {
+    display: none;
+  }
+
+  /* Narrow phones: shorter label so it fits next to the buttons. */
+  @media (max-width: 420px) {
+    .long {
+      display: none;
+    }
+    .short {
+      display: inline;
+    }
   }
 
   .tempo {

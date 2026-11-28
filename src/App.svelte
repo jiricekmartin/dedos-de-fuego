@@ -13,7 +13,7 @@
   ];
 </script>
 
-<header class="topbar">
+<header class="topbar" data-overlay>
   <a class="brand" href={href({ name: 'daily' })}>
     <img src="{import.meta.env.BASE_URL}favicon.svg" alt="" width="28" height="28" />
     <span>Dedos de Fuego</span>

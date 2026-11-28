@@ -13,24 +13,40 @@
 
   let {
     chord,
-    notes,
+    notes = [],
     frets = 5,
+    diagram = false,
+    compact = false,
   }: {
     chord?: ChordShape;
-    notes: Note[];
+    notes?: Note[];
     frets?: number;
+    /**
+     * Chord-diagram mode: the chord shape is drawn with solid dots and the
+     * right-hand badge column is left out. Used for chord cards and the
+     * next-chord preview so every chord picture has the same orientation.
+     */
+    diagram?: boolean;
+    /** Flatter board (strings closer together) for small screens. */
+    compact?: boolean;
   } = $props();
 
-  const LS = 22; // string spacing
   const FW = 54; // fret width
-  const TOP = 14;
   const NUT_X = 48;
   const OPEN_X = 32;
   const LABEL_X = 10;
 
+  // In compact mode the strings sit closer together, so the board takes ~25 % less height.
+  const k = $derived(compact ? 0.78 : 1);
+  const LS = $derived(22 * k); // string spacing
+  const TOP = $derived(14 * k);
+  const R_DOT = $derived(9 * k); // chord-shape dot
+  const R_NOTE = $derived(10 * k); // sounding note
+  const R_OPEN = $derived(6 * k);
+
   const boardRight = $derived(NUT_X + frets * FW);
-  const W = $derived(boardRight + 40);
-  const H = TOP + LS * 5 + 34;
+  const W = $derived(boardRight + (diagram ? 8 : 40));
+  const H = $derived(TOP + LS * 5 + (compact ? 24 : 34));
 
   const y = (s: StringNumber) => TOP + (s - 1) * LS;
   const fx = (fret: number) => (fret === 0 ? OPEN_X : NUT_X + (fret - 0.5) * FW);
@@ -39,7 +55,15 @@
   const sounding = $derived(new Set(notes.map((n) => n.string)));
 </script>
 
-<svg viewBox="0 0 {W} {H}" role="img" aria-label="Fretboard showing the current notes and chord shape">
+<svg
+  viewBox="0 0 {W} {H}"
+  class:diagram
+  class:compact
+  role="img"
+  aria-label={diagram && chord
+    ? `${chord.fullName} chord shape`
+    : 'Fretboard showing the current notes and chord shape'}
+>
   <!-- Wood -->
   <rect class="wood" x={NUT_X} y={TOP - 8} width={frets * FW} height={LS * 5 + 16} rx="3" />
 
@@ -83,9 +107,9 @@
       {#if !pos}
         <text class="mute" x={OPEN_X} y={y(s) + 4} text-anchor="middle">×</text>
       {:else if pos.fret === 0}
-        <circle class="shape open" cx={OPEN_X} cy={y(s)} r="6" />
+        <circle class="shape open" cx={OPEN_X} cy={y(s)} r={R_OPEN} />
       {:else}
-        <circle class="shape" cx={fx(pos.fret)} cy={y(s)} r="9" />
+        <circle class="shape" cx={fx(pos.fret)} cy={y(s)} r={R_DOT} />
         <text class="shape-finger" x={fx(pos.fret)} y={y(s) + 4} text-anchor="middle">{pos.finger}</text>
       {/if}
     {/each}
@@ -93,11 +117,16 @@
 
   <!-- Sounding notes -->
   {#each notes as note (note.string)}
-    <circle class="note rh-{note.rh}" cx={fx(note.fret)} cy={y(note.string)} r={note.fret === 0 ? 7 : 10} />
+    <circle
+      class="note rh-{note.rh}"
+      cx={fx(note.fret)}
+      cy={y(note.string)}
+      r={note.fret === 0 ? R_OPEN + 1 : R_NOTE}
+    />
     {#if note.fret > 0 && note.lh}
       <text class="note-finger" x={fx(note.fret)} y={y(note.string) + 4} text-anchor="middle">{note.lh}</text>
     {/if}
-    <circle class="badge rh-{note.rh}" cx={boardRight + 20} cy={y(note.string)} r="9" />
+    <circle class="badge rh-{note.rh}" cx={boardRight + 20} cy={y(note.string)} r={R_DOT} />
     <text class="badge-text" x={boardRight + 20} y={y(note.string) + 4} text-anchor="middle">{note.rh}</text>
   {/each}
 </svg>
@@ -165,6 +194,25 @@
     fill: none;
   }
 
+  /* Diagram mode: solid, easy-to-read finger dots. */
+  .diagram .shape {
+    fill: var(--accent);
+    stroke: none;
+    stroke-dasharray: none;
+  }
+
+  .diagram .shape.open {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.6;
+  }
+
+  .diagram .shape-finger {
+    fill: var(--accent-text);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
   .shape-finger {
     fill: var(--muted);
     font-size: 11px;
@@ -187,6 +235,18 @@
 
   .badge-text {
     font-style: italic;
+  }
+
+  /* Compact: smaller labels so they still fit between the closer strings. */
+  .compact .label,
+  .compact .note-finger,
+  .compact .badge-text,
+  .compact .shape-finger {
+    font-size: 10px;
+  }
+
+  .compact .fret-num {
+    font-size: 10px;
   }
 
   .rh-p {

@@ -29,13 +29,14 @@ export const chords: Record<string, ChordShape> = {
     notes: ['D', 'F', 'A'],
     positions: {
       4: { fret: 0, finger: 0 },
-      3: { fret: 2, finger: 1 },
+      3: { fret: 2, finger: 2 },
       2: { fret: 3, finger: 3 },
-      1: { fret: 1, finger: 2 },
+      1: { fret: 1, finger: 1 },
     },
     description:
       'A [[minor-chord|minor chord]] built from D, F and A. Only the top four strings are used; ' +
-      'the [[root]] D is the open 4th string, played by the thumb.',
+      'the [[root]] D is the open 4th string, played by the thumb. Fingers 1-2-3 sit on frets ' +
+      '1-2-3 in a slanted line: index on the thinnest string, middle on G, ring on B.',
   },
   E: {
     name: 'E',

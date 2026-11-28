@@ -63,6 +63,26 @@
     };
   });
 
+  /**
+   * Part of the viewport where the tab is really visible: below every sticky or
+   * fixed element that covers it from the top (top bar, the fretboard panel
+   * pinned on phones) and above the ones covering it from the bottom (play bar).
+   */
+  function visibleBand(): { top: number; bottom: number } {
+    const box = container.getBoundingClientRect();
+    let top = 0;
+    let bottom = window.innerHeight;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-overlay]')) {
+      const pos = getComputedStyle(el).position;
+      if (pos !== 'sticky' && pos !== 'fixed') continue;
+      const r = el.getBoundingClientRect();
+      if (r.height === 0 || r.right <= box.left || r.left >= box.right) continue; // not over the tab
+      if (r.top < window.innerHeight / 2) top = Math.max(top, r.bottom);
+      else bottom = Math.min(bottom, r.top);
+    }
+    return { top, bottom };
+  }
+
   // While playing, scroll so the current row stays visible (important on phones).
   $effect(() => {
     if (!follow || !active) return;
@@ -71,9 +91,12 @@
     const row = el?.closest('svg');
     if (!row) return;
     const r = row.getBoundingClientRect();
-    const topBar = 64;
-    if (r.top < topBar || r.bottom > window.innerHeight) {
-      row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const band = visibleBand();
+    const MARGIN = 8;
+    if (r.top < band.top + MARGIN || r.bottom > band.bottom - MARGIN) {
+      // Put the row just below whatever covers the top of the screen. An instant jump
+      // (not smooth) so a scroll still in progress can never leave the row covered.
+      window.scrollBy({ top: r.top - band.top - MARGIN, behavior: 'instant' });
     }
   });
 

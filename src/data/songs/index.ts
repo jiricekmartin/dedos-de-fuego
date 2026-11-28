@@ -38,4 +38,20 @@ function validate(song: Song): void {
   });
 }
 
-if (import.meta.env.DEV) [...songs, ...warmups].forEach(validate);
+/** Left-hand fingers must not cross: a higher-numbered finger never sits on a lower fret. */
+function validateChordFingers(): void {
+  for (const chord of Object.values(chords)) {
+    const fretted = Object.values(chord.positions).filter((p) => p && p.fret > 0) as {
+      fret: number;
+      finger: number;
+    }[];
+    if (fretted.some((a) => fretted.some((b) => a.finger < b.finger && a.fret > b.fret))) {
+      console.warn(`[chord ${chord.name}] left-hand fingers cross — check the fingering`);
+    }
+  }
+}
+
+if (import.meta.env.DEV) {
+  [...songs, ...warmups].forEach(validate);
+  validateChordFingers();
+}
