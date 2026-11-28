@@ -5,6 +5,7 @@
   import SongView from './views/SongView.svelte';
   import GlossaryView from './views/GlossaryView.svelte';
   import TermPopover from './components/TermPopover.svelte';
+  import AppFooter from './components/AppFooter.svelte';
 
   const nav = [
     { label: 'Today', route: { name: 'daily' } as const, match: ['daily'] },
@@ -44,5 +45,7 @@
     <GlossaryView term={router.current.term} />
   {/if}
 </main>
+
+<AppFooter />
 
 <TermPopover />

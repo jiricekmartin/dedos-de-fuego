@@ -462,11 +462,11 @@
   }
 
   /* Touch devices and narrower screens always show the fixed play bar at the bottom
-     (see TransportBar.svelte) — keep content clear of it. */
+     (see TransportBar.svelte). The page footer leaves room for it below the content;
+     the sticky side column must not reach under it. */
   @media (max-width: 1100px), (pointer: coarse) {
     .layout {
       --bottom-bar: 4.25rem;
-      padding-bottom: 4.5rem;
     }
   }
 

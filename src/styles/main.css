@@ -101,7 +101,7 @@ button {
   max-width: 1100px;
   margin: 0 auto;
   padding: 1rem;
-  padding-bottom: 4rem;
+  padding-bottom: 2rem;
   /* iPhone turned sideways: keep content clear of the notch / rounded corners. */
   padding-left: max(1rem, env(safe-area-inset-left));
   padding-right: max(1rem, env(safe-area-inset-right));

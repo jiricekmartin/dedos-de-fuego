@@ -1,0 +1,40 @@
+# Changelog
+
+All notable changes to Dedos de Fuego. Versions follow [Semantic Versioning](https://semver.org/)
+— see "Versioning" in [README.md](README.md).
+
+## [0.3.0] — 2026-11-28
+### Added
+- Version, build commit and build date shown in the page footer.
+- This changelog.
+
+## [0.2.1] — 2026-11-28
+### Changed
+- Deploy workflow uses GitHub Actions versions that run on Node 24
+  (checkout v7, setup-node v7, upload-pages-artifact v5, deploy-pages v5).
+
+## [0.2.0] — 2026-11-28
+### Added
+- Next-chord preview under the fretboard (optional) with tips on which fingers can stay down.
+- Sound modes: full sound, metronome only, or silent.
+- Phone layout: compact fretboard panel that can be folded away.
+- Tablet and phone-sideways layout: tab on the left, fretboard column on the right.
+### Changed
+- All chord pictures use the same horizontal fretboard as the main view.
+- Display toggles are remembered between visits.
+### Fixed
+- Dm fingering: standard 1-2-3 shape (index e1, middle G2, ring B3).
+- Auto-scroll keeps the playing row below the pinned fretboard panel.
+- Right column no longer cut off on iPhones turned sideways (notch, narrow column).
+
+## [0.1.0] — 2026-11-28
+### Added
+- First version: tablature with right- and left-hand fingering, fretboard view, chord cards,
+  Web Audio playback with tempo, metronome and measure loop, glossary with clickable terms,
+  daily practice plan with streak counter, original study "Morning Arpeggio" and three warm-ups.
+- Deployment to GitHub Pages.
+
+[0.3.0]: https://github.com/jiricekmartin/dedos-de-fuego/compare/53b70c5...main
+[0.2.1]: https://github.com/jiricekmartin/dedos-de-fuego/pull/3
+[0.2.0]: https://github.com/jiricekmartin/dedos-de-fuego/pull/2
+[0.1.0]: https://github.com/jiricekmartin/dedos-de-fuego/pull/1

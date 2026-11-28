@@ -56,6 +56,27 @@ about measures with the wrong number of beats, unknown chords or missing left-ha
 Glossary terms live in [`src/data/glossary.ts`](src/data/glossary.ts); link to them from any
 teaching text with `[[key]]` or `[[key|label]]`.
 
+## Versioning
+
+The app uses [Semantic Versioning](https://semver.org/) — `MAJOR.MINOR.PATCH`. The version lives in
+`package.json` and is shown in the page footer together with the build commit and date.
+
+While the app is still taking shape it stays at `0.x`:
+
+| Change | Bump | Example |
+|---|---|---|
+| New feature, new song set, visible behaviour change | MINOR | 0.3.0 → 0.4.0 |
+| Bug fix, content fix, tooling / CI only | PATCH | 0.3.0 → 0.3.1 |
+| Considered feature-complete and stable | → 1.0.0 | |
+
+After 1.0.0, MAJOR is reserved for changes that break saved progress (e.g. a new storage format).
+
+For each pull request: bump the version and add an entry to [CHANGELOG.md](CHANGELOG.md).
+
+```sh
+npm version minor --no-git-tag-version   # or: patch
+```
+
 ## Deployment
 
 Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which type-checks,
