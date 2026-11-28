@@ -1,4 +1,4 @@
-import type { LeftFinger, Note, NoteEvent, RightFinger, Song, StringNumber } from '../../types/song';
+﻿import type { LeftFinger, Note, NoteEvent, RightFinger, Song, StringNumber } from '../../types/song';
 
 /** Original warm-up exercises. The daily plan rotates through them. */
 
@@ -8,7 +8,7 @@ function n(string: StringNumber, fret: number, rh: RightFinger, lh: LeftFinger =
 
 const e8 = (note: Note): NoteEvent => ({ duration: 'e', notes: [note] });
 
-/** p–i–m–a twice: thumb on the given bass string, fingers on open strings 3–2–1. */
+/** pâ€“iâ€“mâ€“a twice: thumb on the given bass string, fingers on open strings 3â€“2â€“1. */
 const pimaTwice = (bass: StringNumber): NoteEvent[] =>
   [0, 1].flatMap(() => [e8(n(bass, 0, 'p')), e8(n(3, 0, 'i')), e8(n(2, 0, 'm')), e8(n(1, 0, 'a'))]);
 
@@ -17,15 +17,15 @@ export const openStringPima: Song = {
   kind: 'warmup',
   title: 'Warm-up: Open-string p-i-m-a',
   composer: 'Dedos de Fuego (exercise)',
-  level: 'beginner',
+  level: 1,
   timeSignature: [4, 4],
   tempo: 60,
   description:
-    'Right hand only — the left hand rests. The thumb moves between the three [[bass]] strings while ' +
+    'Right hand only â€” the left hand rests. The thumb moves between the three [[bass]] strings while ' +
     'i, m, a stay on strings 3, 2, 1. Use [[free-stroke|free strokes]] and keep the volume even.',
   measures: [
     { events: pimaTwice(6), lesson: 'Thumb on the low E string. Let all strings ring.' },
-    { events: pimaTwice(5), lesson: 'Thumb moves to the A string — the fingers do not move.' },
+    { events: pimaTwice(5), lesson: 'Thumb moves to the A string â€” the fingers do not move.' },
     { events: pimaTwice(4), lesson: 'Thumb on the D string.' },
     { events: pimaTwice(5), lesson: 'Back to A. Try it again with your eyes closed.' },
   ],
@@ -39,7 +39,7 @@ export const restStrokeWalk: Song = {
   kind: 'warmup',
   title: 'Warm-up: i-m walk',
   composer: 'Dedos de Fuego (exercise)',
-  level: 'beginner',
+  level: 1,
   timeSignature: [4, 4],
   tempo: 70,
   description:
@@ -47,7 +47,7 @@ export const restStrokeWalk: Song = {
     '[[rest-stroke|rest strokes]]: after plucking, the finger lands on the next thicker string.',
   measures: [
     { events: [...imWalk(1), ...imWalk(2)], lesson: 'Never pluck twice with the same finger in a row.' },
-    { events: [...imWalk(3), ...imWalk(2)], lesson: 'Keep the hand still — only the fingers move.' },
+    { events: [...imWalk(3), ...imWalk(2)], lesson: 'Keep the hand still â€” only the fingers move.' },
     { events: [...imWalk(1), ...imWalk(1)], lesson: 'Listen: are i and m equally loud?' },
   ],
 };
@@ -62,11 +62,11 @@ export const spider: Song = {
   kind: 'warmup',
   title: 'Warm-up: Spider 1-2-3-4',
   composer: 'Dedos de Fuego (exercise)',
-  level: 'beginner',
+  level: 1,
   timeSignature: [4, 4],
   tempo: 60,
   description:
-    'Left-hand finger independence: one finger per [[fret]] — finger 1 on fret 1, finger 2 on ' +
+    'Left-hand finger independence: one finger per [[fret]] â€” finger 1 on fret 1, finger 2 on ' +
     'fret 2 and so on ([[left-hand-fingers]]). The right hand alternates i and m.',
   measures: [
     { events: [...ascend(1), ...ascend(2)], lesson: 'Press just behind the fret wire, with the fingertip.' },
