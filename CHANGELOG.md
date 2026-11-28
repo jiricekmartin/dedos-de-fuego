@@ -3,6 +3,15 @@
 All notable changes to Dedos de Fuego. Versions follow [Semantic Versioning](https://semver.org/)
 — see "Versioning" in [README.md](README.md).
 
+## [0.4.1] — 2026-11-28
+### Fixed
+- Garbled dashes (three odd characters shown instead of "–") in the Morning Arpeggio and warm-up texts.
+### Changed
+- Glossary is English-only: Czech alternative names removed from "Also:" and the search;
+  only English synonyms (e.g. quaver, bar, fingerpicking) remain.
+### Added
+- `npm run check` (and so every deploy) now fails on broken text encoding or a UTF-8 BOM.
+
 ## [0.4.0] — 2026-11-28
 ### Added
 - Six new original pieces in four difficulty levels:
@@ -49,7 +58,8 @@ All notable changes to Dedos de Fuego. Versions follow [Semantic Versioning](htt
   daily practice plan with streak counter, original study "Morning Arpeggio" and three warm-ups.
 - Deployment to GitHub Pages.
 
-[0.4.0]: https://github.com/jiricekmartin/dedos-de-fuego/compare/0238ad4...main
+[0.4.1]: https://github.com/jiricekmartin/dedos-de-fuego/compare/a3d7448...main
+[0.4.0]: https://github.com/jiricekmartin/dedos-de-fuego/pull/5
 [0.3.0]: https://github.com/jiricekmartin/dedos-de-fuego/pull/4
 [0.2.1]: https://github.com/jiricekmartin/dedos-de-fuego/pull/3
 [0.2.0]: https://github.com/jiricekmartin/dedos-de-fuego/pull/2
