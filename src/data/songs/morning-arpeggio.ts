@@ -47,7 +47,7 @@ export const morningArpeggio: Song = {
       lesson:
         'The [[bass]] moves to the open D string (string 4). The fingers i, m, a stay on ' +
         'strings 3, 2 and 1 — only the left hand changes.',
-      events: pimami(n(4, 0, 'p'), n(3, 2, 'i', 1), n(2, 3, 'm', 3), n(1, 1, 'a', 2)),
+      events: pimami(n(4, 0, 'p'), n(3, 2, 'i', 2), n(2, 3, 'm', 3), n(1, 1, 'a', 1)),
     },
     {
       chord: 'E',

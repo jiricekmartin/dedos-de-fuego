@@ -5,7 +5,9 @@ import { GuitarSynth } from './synth';
 const LOOKAHEAD_MS = 25; // how often the scheduler wakes up
 const SCHEDULE_AHEAD = 0.12; // seconds of audio scheduled in advance
 
-type Cue = { time: number; pos: Position | null; countIn: number | null };
+export type SoundMode = 'all' | 'metronome' | 'off';
+
+type Cue ={ time: number; pos: Position | null; countIn: number | null };
 
 /**
  * Plays a song through the Web Audio API.
@@ -22,6 +24,14 @@ export class Player {
   loopFrom = $state(0);
   loopTo = $state(0);
   metronome = $state(false);
+  /**
+   * What the app plays. In every mode the cursor and count-in numbers keep running,
+   * so you can play along on your own guitar.
+   * - 'all': guitar (+ metronome clicks when the metronome is switched on)
+   * - 'metronome': only the metronome clicks — no guitar, no tapped notes
+   * - 'off': silence
+   */
+  private _soundMode = $state<SoundMode>('all');
   /** Event that is sounding now (null before the first note / during count-in). */
   position = $state<Position | null>(null);
   /** Count-in beat being shown (1, 2, 3…), or null. */
@@ -40,6 +50,26 @@ export class Player {
   constructor(private readonly song: Song) {
     this.tempo = song.tempo;
     this.loopTo = Math.min(1, song.measures.length - 1);
+  }
+
+  get soundMode(): SoundMode {
+    return this._soundMode;
+  }
+
+  set soundMode(value: SoundMode) {
+    this._soundMode = value;
+    // Silence guitar notes that are already ringing; new sounds are skipped where they are made.
+    if (value !== 'all') this.synth?.stopAll();
+  }
+
+  /** Guitar notes are audible. */
+  private get guitarOn(): boolean {
+    return this._soundMode === 'all';
+  }
+
+  /** Metronome clicks are audible: switched on, or forced by the "metronome only" mode. */
+  get clicksOn(): boolean {
+    return this._soundMode === 'metronome' || (this._soundMode === 'all' && this.metronome);
   }
 
   /** Quarter-note beats in one measure (3/4 → 3, 6/8 → 3). */
@@ -68,11 +98,11 @@ export class Player {
     this.cues = [];
     this.nextTime = this.ctx.currentTime + 0.08;
 
-    if (this.metronome) {
-      // One measure of clicks before the music starts.
+    // One measure of count-in before the music starts (shown even when silent).
+    if (this.metronome || this._soundMode === 'metronome') {
       const spb = 60 / this.tempo;
       for (let b = 0; b < this.measureLength; b++) {
-        this.synth.click(this.nextTime, b === 0);
+        if (this.clicksOn) this.synth.click(this.nextTime, b === 0);
         this.cues.push({ time: this.nextTime, pos: null, countIn: b + 1 });
         this.nextTime += spb;
       }
@@ -101,7 +131,7 @@ export class Player {
 
   /** Play a single event right now (used when tapping a note in the tab). */
   async preview(pos: Position): Promise<void> {
-    if (this.playing) return;
+    if (this.playing || !this.guitarOn) return;
     this.ctx ??= new AudioContext({ latencyHint: 'interactive' });
     await this.ctx.resume();
     this.synth ??= new GuitarSynth(this.ctx);
@@ -133,7 +163,7 @@ export class Player {
     const beats = durationBeats(ev.duration);
     const t = this.nextTime;
 
-    if (this.metronome) {
+    if (this.clicksOn) {
       for (let b = Math.ceil(this.beatInMeasure - 1e-6); b < this.beatInMeasure + beats - 1e-6; b++) {
         synth.click(t + (b - this.beatInMeasure) * spb, b === 0);
       }
@@ -141,9 +171,11 @@ export class Player {
 
     // The thumb (bass) is played a little stronger, like a real guitarist would.
     const chordFactor = ev.notes.length > 1 ? 0.75 : 1;
-    for (const n of ev.notes) {
-      const velocity = (n.rh === 'p' ? 0.85 : 0.65) * chordFactor;
-      synth.pluck(midiOf(n.string, n.fret), n.string, t, velocity);
+    if (this.guitarOn) {
+      for (const n of ev.notes) {
+        const velocity = (n.rh === 'p' ? 0.85 : 0.65) * chordFactor;
+        synth.pluck(midiOf(n.string, n.fret), n.string, t, velocity);
+      }
     }
     this.cues.push({ time: t, pos: { ...this.cursor }, countIn: null });
 

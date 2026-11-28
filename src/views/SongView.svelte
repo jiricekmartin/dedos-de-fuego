@@ -17,6 +17,9 @@
   import RichText from '../components/RichText.svelte';
   import PlayerControls from '../components/PlayerControls.svelte';
   import TransportBar from '../components/TransportBar.svelte';
+  import NextChord from '../components/NextChord.svelte';
+  import { settings } from '../storage/settings.svelte';
+  import { media } from '../lib/media.svelte';
   import { Player } from '../audio/player.svelte';
   import { onDestroy } from 'svelte';
 
@@ -33,6 +36,7 @@
   if (song && player) {
     // Resume at the tempo used last time.
     player.tempo = progress.tempo(song.id) ?? song.tempo;
+    player.soundMode = settings.soundMode;
     // A link like #/song/<id>?loop=3-4 pre-selects a practice loop.
     // svelte-ignore state_referenced_locally
     if (loop) {
@@ -58,8 +62,34 @@
     active = pos;
     void player?.preview(pos);
   }
-  let showRh = $state(true);
-  let showLh = $state(true);
+
+  /**
+   * Next chord change after the current measure. Follows the practice loop
+   * (wraps from the loop end back to its start); null at the end of the piece.
+   */
+  const upcoming = $derived.by(() => {
+    if (!song) return null;
+    const current = song.measures[active.m]?.chord;
+    const count = song.measures.length;
+    const loopOn = player?.loopEnabled ?? false;
+    const from = Math.min(player?.loopFrom ?? 0, player?.loopTo ?? 0);
+    const to = Math.max(player?.loopFrom ?? 0, player?.loopTo ?? 0);
+    let m = active.m;
+    for (let distance = 1; distance <= count; distance++) {
+      m++;
+      if (loopOn && m > to) m = from;
+      else if (m >= count) return null;
+      const name = song.measures[m].chord;
+      if (name && name !== current) {
+        const shape = getChord(name);
+        return shape ? { chord: shape, measure: m, distance } : null;
+      }
+    }
+    return null;
+  });
+
+  /** The fretboard panel can be folded only on phones held upright. */
+  const collapsed = $derived(media.singleColumn && settings.boardCollapsed);
 
   /** All event positions in playing order — used for stepping with arrow keys. */
   const order = $derived(
@@ -131,14 +161,15 @@
       {/if}
       <FingerLegend />
       <div class="toggles">
-        <label><input type="checkbox" bind:checked={showRh} /> Right hand (p i m a)</label>
-        <label><input type="checkbox" bind:checked={showLh} /> Left hand (1–4)</label>
+        <label><input type="checkbox" bind:checked={settings.showRh} /> Right hand (p i m a)</label>
+        <label><input type="checkbox" bind:checked={settings.showLh} /> Left hand (1–4)</label>
+        <label><input type="checkbox" bind:checked={settings.showNextChord} /> Next chord</label>
       </div>
       <TabStaff
         {song}
         {active}
-        {showRh}
-        {showLh}
+        showRh={settings.showRh}
+        showLh={settings.showLh}
         follow={player?.playing ?? false}
         loop={player?.loopEnabled ? { from: player.loopFrom, to: player.loopTo } : null}
         onselect={select}
@@ -151,16 +182,47 @@
     </div>
 
     <aside class="side">
-      <div class="board card">
+      <div class="board card" class:compact={media.compact} data-overlay>
         <div class="board-head">
-          <strong>Measure {active.m + 1}</strong>
+          <strong>M. {active.m + 1}</strong>
           {#if chord}<span class="chip">holding {chord.name}</span>{/if}
+          {#if collapsed && settings.showNextChord && upcoming}
+            <span class="chip next-chip">next {upcoming.chord.name}</span>
+          {/if}
           <span class="step-btns">
             <button class="btn small" onclick={() => step(-1)} aria-label="Previous note">‹</button>
             <button class="btn small" onclick={() => step(1)} aria-label="Next note">›</button>
+            {#if media.singleColumn}
+              <button
+                class="btn small collapse"
+                onclick={() => (settings.boardCollapsed = !settings.boardCollapsed)}
+                aria-expanded={!collapsed}
+                aria-label={collapsed ? 'Show fretboard' : 'Hide fretboard'}
+              >
+                {collapsed ? '▾' : '▴'}
+              </button>
+            {/if}
           </span>
         </div>
-        <Fretboard {chord} notes={event?.notes ?? []} frets={Math.max(5, maxFret + 1)} />
+        {#if !collapsed}
+          <Fretboard
+            {chord}
+            notes={event?.notes ?? []}
+            frets={Math.max(5, maxFret + 1)}
+            compact={media.compact}
+          />
+          {#if settings.showNextChord && upcoming}
+            <div class="next-wrap">
+              <NextChord
+                current={chord}
+                next={upcoming.chord}
+                measure={upcoming.measure}
+                distance={upcoming.distance}
+                compact={media.compact}
+              />
+            </div>
+          {/if}
+        {/if}
       </div>
 
       <div class="info">
@@ -232,9 +294,13 @@
     margin: 0;
   }
 
+  /* ---------- Layout ----------
+     Default (desktop, tablet, phone turned sideways): tab on the left, fretboard
+     column on the right that stays in view while the tab scrolls.
+     Phone held upright: one column, see the media query at the end. */
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 36vw, 360px);
     gap: 1rem;
     align-items: start;
   }
@@ -243,11 +309,26 @@
     position: sticky;
     top: 4.25rem;
     display: grid;
+    /* minmax(0, …) lets the cards shrink to the column instead of sticking out of it
+       (a fixed-width chord picture would otherwise be cut off on narrow screens). */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+    /* Never taller than the screen; scroll inside if the explanations are long. */
+    max-height: calc(100dvh - 4.25rem - var(--bottom-bar, 0px) - 0.5rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    /* Keep the scroll bar out of the cards: the column reaches into the page margin on
+       the right and that extra strip is where the scroll bar is drawn (on iOS it floats
+       over the content otherwise). */
+    margin-right: -0.75rem;
+    padding-right: 0.75rem;
   }
 
   .info {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
 
@@ -280,6 +361,12 @@
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.4rem;
+  }
+
+  .next-wrap {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--border);
   }
 
   .step-btns {
@@ -344,13 +431,70 @@
     font-size: 0.95rem;
   }
 
-  /* Mobile: one column. The fretboard sticks under the top bar while you scroll the tab;
-     the explanations follow after the tab. */
-  @media (max-width: 860px) {
+  .next-chip {
+    color: var(--accent);
+  }
+
+  .collapse {
+    font-size: 0.9rem !important;
+  }
+
+  /* Compact board header on small screens. */
+  .board.compact {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .board.compact .board-head {
+    gap: 0.35rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .board.compact .btn.small {
+    min-height: 32px;
+    min-width: 32px;
+    padding: 0 0.45rem;
+  }
+
+  .board.compact .next-wrap {
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+  }
+
+  /* Touch devices and narrower screens always show the fixed play bar at the bottom
+     (see TransportBar.svelte) — keep content clear of it. */
+  @media (max-width: 1100px), (pointer: coarse) {
+    .layout {
+      --bottom-bar: 4.25rem;
+      padding-bottom: 4.5rem;
+    }
+  }
+
+  /* Phone turned sideways: very little height. The top bar scrolls away (main.css),
+     so the fretboard column can start at the top of the screen; it is a bit narrower. */
+  @media (max-height: 500px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) clamp(220px, 34vw, 290px);
+      gap: 0.75rem;
+    }
+
+    /* Thinner frame so one whole measure of tab fits next to the fretboard column. */
+    .tab-col {
+      padding: 0.6rem;
+    }
+
+    .side {
+      top: 0.5rem;
+      max-height: calc(100dvh - 1rem - var(--bottom-bar, 0px));
+      gap: 0.75rem;
+    }
+  }
+
+  /* Phone held upright: one column. The fretboard sticks under the top bar while the
+     tab scrolls; the explanations follow after the tab. */
+  @media (max-width: 699px) and (min-height: 501px) {
     .layout {
       grid-template-columns: minmax(0, 1fr);
-      /* Room for the fixed play/stop bar at the bottom. */
-      padding-bottom: 4.5rem;
     }
 
     .side {

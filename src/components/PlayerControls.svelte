@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Player } from '../audio/player.svelte';
   import RichText from './RichText.svelte';
+  import MuteButton from './MuteButton.svelte';
 
   let {
     player,
@@ -47,6 +48,7 @@
       Play
     {/if}
   </button>
+  <MuteButton {player} />
 
   <div class="tempo">
     <label for="tempo">
@@ -62,7 +64,13 @@
 
   <div class="options">
     <label class="check">
-      <input type="checkbox" bind:checked={player.metronome} />
+      <!-- In "Click only" mode the metronome is always on. -->
+      <input
+        type="checkbox"
+        checked={player.metronome || player.soundMode === 'metronome'}
+        disabled={player.soundMode === 'metronome'}
+        onchange={(e) => (player.metronome = e.currentTarget.checked)}
+      />
       <RichText text="[[metronome|Metronome]]" /> <span class="muted">(+ count-in)</span>
     </label>
 

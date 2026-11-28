@@ -16,7 +16,7 @@
   </div>
 
   <div class="body">
-    <ChordDiagram {chord} />
+    <ChordDiagram {chord} width={260} />
     <div class="info">
       <div class="notes" aria-label="Notes in the chord">
         {#each chord.notes as note, i (note)}
@@ -82,14 +82,14 @@
     }
   }
 
+  /* Horizontal chord picture on top, explanation underneath. */
   .body {
     display: flex;
-    gap: 1rem;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
   }
 
   .info {
-    flex: 1;
     min-width: 0;
   }
 

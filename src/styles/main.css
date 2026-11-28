@@ -102,6 +102,9 @@ button {
   margin: 0 auto;
   padding: 1rem;
   padding-bottom: 4rem;
+  /* iPhone turned sideways: keep content clear of the notch / rounded corners. */
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
 }
 
 /* ---------- Top bar ---------- */
@@ -115,6 +118,8 @@ button {
   gap: 1rem;
   padding: 0.6rem 1rem;
   padding-top: max(0.6rem, env(safe-area-inset-top));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
@@ -151,6 +156,20 @@ button {
 @media (max-width: 520px) {
   .brand span {
     display: none;
+  }
+}
+
+/* Phone turned sideways: every pixel of height counts, so the top bar scrolls away
+   with the page instead of staying pinned. */
+@media (max-height: 500px) {
+  .topbar {
+    position: static;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .container {
+    padding-top: 0.5rem;
   }
 }
 
