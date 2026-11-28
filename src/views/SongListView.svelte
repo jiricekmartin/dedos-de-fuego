@@ -1,4 +1,4 @@
-﻿<script lang="ts">
+<script lang="ts">
   import type { Level, Song } from '../types/song';
   import { songs, warmups } from '../data/songs';
   import { LEVELS } from '../data/songs/levels';

@@ -1,4 +1,4 @@
-﻿<script lang="ts">
+<script lang="ts">
   import { onMount } from 'svelte';
   import { songs, warmups } from '../data/songs';
   import { glossaryList } from '../data/glossary';

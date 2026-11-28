@@ -53,7 +53,7 @@
   <input
     class="search"
     type="search"
-    placeholder="Search terms… (e.g. tempo, akord, pima)"
+    placeholder="Search terms… (e.g. tempo, chord, pima)"
     bind:value={query}
     aria-label="Search glossary"
   />
