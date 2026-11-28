@@ -1,0 +1,112 @@
+import type { ChordShape } from '../types/song';
+
+/**
+ * Open-position chord shapes used by the practice pieces.
+ * Add new shapes here; songs refer to them by key (e.g. chord: 'Am').
+ */
+export const chords: Record<string, ChordShape> = {
+  Am: {
+    name: 'Am',
+    fullName: 'A minor',
+    quality: 'minor',
+    notes: ['A', 'C', 'E'],
+    positions: {
+      5: { fret: 0, finger: 0 },
+      4: { fret: 2, finger: 2 },
+      3: { fret: 2, finger: 3 },
+      2: { fret: 1, finger: 1 },
+      1: { fret: 0, finger: 0 },
+    },
+    description:
+      'A [[minor-chord|minor chord]] built from A, C and E. Minor chords sound darker or more ' +
+      'melancholic. The [[root]] A is the open 5th string, so your thumb (p) starts there. ' +
+      'String 6 is not part of the chord — do not play it.',
+  },
+  Dm: {
+    name: 'Dm',
+    fullName: 'D minor',
+    quality: 'minor',
+    notes: ['D', 'F', 'A'],
+    positions: {
+      4: { fret: 0, finger: 0 },
+      3: { fret: 2, finger: 1 },
+      2: { fret: 3, finger: 3 },
+      1: { fret: 1, finger: 2 },
+    },
+    description:
+      'A [[minor-chord|minor chord]] built from D, F and A. Only the top four strings are used; ' +
+      'the [[root]] D is the open 4th string, played by the thumb.',
+  },
+  E: {
+    name: 'E',
+    fullName: 'E major',
+    quality: 'major',
+    notes: ['E', 'G#', 'B'],
+    positions: {
+      6: { fret: 0, finger: 0 },
+      5: { fret: 2, finger: 2 },
+      4: { fret: 2, finger: 3 },
+      3: { fret: 1, finger: 1 },
+      2: { fret: 0, finger: 0 },
+      1: { fret: 0, finger: 0 },
+    },
+    description:
+      'A [[major-chord|major chord]] built from E, G# and B. Major chords sound bright and stable. ' +
+      'All six strings ring; the [[root]] is the lowest open string.',
+  },
+  E7: {
+    name: 'E7',
+    fullName: 'E dominant seventh',
+    quality: 'dominant 7th',
+    notes: ['E', 'G#', 'B', 'D'],
+    positions: {
+      6: { fret: 0, finger: 0 },
+      5: { fret: 2, finger: 2 },
+      4: { fret: 0, finger: 0 },
+      3: { fret: 1, finger: 1 },
+      2: { fret: 0, finger: 0 },
+      1: { fret: 0, finger: 0 },
+    },
+    description:
+      'An E major chord with an added D — the "seventh". This makes it a ' +
+      '[[seventh-chord|dominant seventh chord]]: it sounds restless and wants to move on (resolve) ' +
+      'to A minor. It is the E shape with the middle-finger lifted off string 4.',
+  },
+  C: {
+    name: 'C',
+    fullName: 'C major',
+    quality: 'major',
+    notes: ['C', 'E', 'G'],
+    positions: {
+      5: { fret: 3, finger: 3 },
+      4: { fret: 2, finger: 2 },
+      3: { fret: 0, finger: 0 },
+      2: { fret: 1, finger: 1 },
+      1: { fret: 0, finger: 0 },
+    },
+    description:
+      'A [[major-chord|major chord]] built from C, E and G. The [[root]] C sits under your ring ' +
+      'finger on string 5, fret 3 — that is where the thumb plays.',
+  },
+  G: {
+    name: 'G',
+    fullName: 'G major',
+    quality: 'major',
+    notes: ['G', 'B', 'D'],
+    positions: {
+      6: { fret: 3, finger: 2 },
+      5: { fret: 2, finger: 1 },
+      4: { fret: 0, finger: 0 },
+      3: { fret: 0, finger: 0 },
+      2: { fret: 0, finger: 0 },
+      1: { fret: 3, finger: 3 },
+    },
+    description:
+      'A [[major-chord|major chord]] built from G, B and D. The [[root]] G is on the lowest ' +
+      'string at fret 3 (middle finger), and again on the top string at fret 3 (ring finger).',
+  },
+};
+
+export function getChord(id: string | undefined): ChordShape | undefined {
+  return id ? chords[id] : undefined;
+}
